@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: ghcr.io/pocketbase/pocketbase:latest
+    container_name: revind-backend
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./pb_data:/pb_data
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    container_name: revind-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - BODY_SIZE_LIMIT=110M
+      - PUBLIC_POCKETBASE_URL=http://backend:8090
+    restart: unless-stopped
